@@ -82,25 +82,25 @@ public class ServicioReservas {
         return true;
     }
 
-    /** HU-02 · Cancelar una reserva. */
-    public void cancelar(int idReserva, String estudiante) {
-        // CA-01: la reserva debe existir
+    /** HU-02 · Cancelar una reserva (CA-06 a CA-09). */
+    public void cancelar(int idReserva, String estudiante, LocalDateTime ahora) {
+        // CA-09: reserva inexistente
         Reserva reserva = buscar(idReserva);
         if (reserva == null) {
-            throw new IllegalArgumentException("No existe una reserva con el número " + idReserva);
+            throw new IllegalArgumentException("La reserva no existe");
         }
 
-        // CA-02: solo el estudiante dueño puede cancelar su reserva
+        // CA-08: reserva de otra persona
         if (!reserva.getEstudiante().equals(estudiante)) {
-            throw new IllegalStateException("No puedes cancelar una reserva que pertenece a otro estudiante");
+            throw new IllegalArgumentException("Solo quien hizo la reserva puede cancelarla");
         }
 
-        // CA-03: no se puede cancelar una reserva que ya inició o finalizó
-        if (!reserva.getInicio().isAfter(LocalDateTime.now())) {
-            throw new IllegalStateException("No se puede cancelar una reserva que ya ha comenzado");
+        // CA-07: cancelación tardía (menos de 1 hora de anticipación)
+        if (ahora.isAfter(reserva.getInicio().minusHours(1))) {
+            throw new IllegalArgumentException("Solo se puede cancelar con al menos 1 hora de anticipación");
         }
 
-        // CA-04: se elimina de la lista para liberar el horario y el cupo
+        // CA-06: cancelación a tiempo (incluido exactamente 1 hora antes)
         reservas.remove(reserva);
     }
 }
