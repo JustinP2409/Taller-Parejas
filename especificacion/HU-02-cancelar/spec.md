@@ -4,13 +4,10 @@
 
 ## Criterios de aceptación
 
-- **CA-06 · Cancelación a tiempo.** Dado una reserva activa realizada por el estudiante, cuando el estudiante la cancela dentro del plazo permitido, entonces la reserva queda cancelada.
-  [NECESITA ACLARACIÓN: ¿con cuánta anticipación mínima se puede cancelar una reserva?]
-  [NECESITA ACLARACIÓN: después de cancelar, ¿qué pasa con el laboratorio y con el límite de reservas del estudiante?]
-- **CA-07 · Cancelación tardía.** Dado una reserva activa, cuando el estudiante intenta cancelarla fuera del plazo permitido, entonces el sistema rechaza la cancelación con el mensaje «[COMPLETAR]».
-- **CA-08 · Reserva de otra persona.** Dado una reserva hecha por un estudiante, cuando otro estudiante intenta cancelarla, entonces [COMPLETAR].
-  [NECESITA ACLARACIÓN: ¿puede un estudiante cancelar la reserva de otro? ¿Qué mensaje se muestra?]
-- **CA-09 · Reserva inexistente.** Dado un número de reserva que no existe, cuando un estudiante intenta cancelarlo, entonces el sistema rechaza la cancelación con el mensaje «[COMPLETAR]».
+- **CA-06 · Cancelación a tiempo.** Dado una reserva activa realizada por el estudiante, cuando el estudiante la cancela con al menos 1 hora de anticipación (incluido exactamente 1 hora antes del inicio), entonces la reserva queda cancelada, el laboratorio queda libre en ese horario y la reserva deja de contar para el límite del estudiante.
+- **CA-07 · Cancelación tardía.** Dado una reserva activa realizada por el estudiante, cuando el estudiante intenta cancelarla con menos de 1 hora de anticipación, entonces el sistema rechaza la cancelación con el mensaje «Solo se puede cancelar con al menos 1 hora de anticipación».
+- **CA-08 · Reserva de otra persona.** Dado una reserva realizada por un estudiante, cuando otro estudiante intenta cancelarla, entonces el sistema rechaza la cancelación con el mensaje «Solo quien hizo la reserva puede cancelarla».
+- **CA-09 · Reserva inexistente.** Dado un número de reserva que no existe, cuando un estudiante intenta cancelarlo, entonces el sistema rechaza la cancelación con el mensaje «La reserva no existe».
 
 ## Fuera de alcance
 
